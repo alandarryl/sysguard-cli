@@ -1,0 +1,22 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use Dotenv\Dotenv;
+use Jonathan\SysguardCli\Command\DbBackupCommand;
+use Jonathan\SysguardCli\Command\SystemAuditCommand;
+use Symfony\Component\Console\Application;
+
+if (file_exists(dirname(__DIR__) . '/.env')) {
+    $dotenv = Dotenv::createImmutable(dirname(__DIR__));
+    $dotenv->safeLoad();
+}
+
+$application = new Application('SysGuard CLI', '1.0.0');
+$application->addCommand(new SystemAuditCommand());
+$application->addCommand(new DbBackupCommand());
+
+$application->run();

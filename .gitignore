@@ -1,0 +1,5 @@
+/vendor/
+.env
+/storage/backups/*.zip
+/storage/logs/*.log
+/storage/test-images/optimized_webp/
